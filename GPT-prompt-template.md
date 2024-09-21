@@ -1,7 +1,12 @@
 You can create new EA31337 strategies using AI GPTs such as (ChatGPT, Claude, Copilot Grok and many more). 
 
-## Prompt 1
+## Step 1: Create .mq5 file
 
+TBC
+
+## Step 2: Main strategy
+
+```
 Develop a comprehensive MQL5 trading strategy using EA31337 Framework with the following specifications:
 
 - Name of strategy: RSI
@@ -51,3 +56,4 @@ Your response should include:
 - Summarize with key points.
 
 Please write the code in a professional, clean clang format, following best practices for MQL5 development.
+```
