@@ -21,8 +21,10 @@ EA31337 Framework coding standards and rules (don't mention it on response):
 
 - Avoid calling MQL5 builtin function, reference framework classes and their methods instead.
 - Avoid global code outside of the class.
+- Avoid using #include in strategy's .mqh, since includes are defined in .mq5.
 - Code follows object-oriented programming (OOP).
 - To load main strategy's indicator use `GetIndicator()` method.
+- Use C++ comments: `//` for inline, `/* */` for class and methods.
 - Use `INPUT` instead of `input` for user's input parameters.
 - Use `INPUT_GROUP("Foo")` for input grouping.
 
@@ -46,5 +48,6 @@ Code examples:
 Your response should include:
 
 - MQL5 code implementing this strategy.
+- Summarize with key points.
 
 Please write the code in a professional, clean clang format, following best practices for MQL5 development.
