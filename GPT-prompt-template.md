@@ -22,7 +22,7 @@ Strategy main code structure:
 - Must define method: `bool SignalOpen(ENUM_ORDER_TYPE _cmd, int _method, float _level = 0.0f, int _shift = 0) {}` where _method is SignalOpenMethod, _level is SignalOpenLevel and _shift is Shift input params.
 - Strategy's indicator if present, must be initialized by the following method (where `SName` is strategy name and `IName` is indicator short name; depending on indicator, adjust `_indi_params` arguments): `void OnInit() { IndiINameParams _indi_params(::SName_Indi_IName_Period, ::SName_Indi_IName_Applied_Price, ::SName_Indi_IName_Shift); _indi_params.SetTf(Get<ENUM_TIMEFRAMES>(STRAT_PARAM_TF)); SetIndicator(new Indi_IName(_indi_params)); }`
 
-EA31337 Framework coding standards and rules (don't mention it on response):
+EA31337 Framework coding standards and rules (ignore during response):
 
 - Avoid calling MQL5 builtin function, reference framework classes and their methods instead.
 - Avoid global code outside of the class.
@@ -33,27 +33,46 @@ EA31337 Framework coding standards and rules (don't mention it on response):
 - Use `INPUT` instead of `input` for user's input parameters.
 - Use `INPUT_GROUP("Foo")` for input grouping.
 
-Indicator class methods:
+Available Chart class methods:
 
-- `IsDecreasing()` method returns bool value, true if indicator value is increasing (e.g. `_indi.IsIncreasing(1, 0, _shift)`).
-- `IsIncreasing()` method returns bool value, true if indicator value is increasing.
-- `IsIncByPct(_pct, 0, _shift, 2)` method returns bool value, true if indicator value increased by given percentage (_pct).
+- `int GetBarShift(datetime _time, bool _exact = false)` - returns the index of the bar based on the given time.
+- `double GetHigh(uint _shift = 0)` - returns high price value for the given shifted bar in the current timeframe.
+- `double GetHigh(ENUM_TIMEFRAMES _tf, uint _shift = 0)` - returns high price value for the given timeframe and shifted bar.
+- `double GetLow(uint _shift = 0)` - returns low price value for the given shifted bar in the current timeframe.
+- `double GetLow(ENUM_TIMEFRAMES _tf, uint _shift = 0)` - returns low price value for the given timeframe and shifted bar.
+- `double GetPrice(ENUM_APPLIED_PRICE _ap, int _shift = 0)` - returns the current price for the given applied price and shifted bar.
+- `int GetHighest(ENUM_TIMEFRAMES _tf, int type, int _count = WHOLE_ARRAY, int _start = 0)` - returns the shift of the max price value over number of periods for the given timeframe.
+- `int GetHighest(int type, int _count = WHOLE_ARRAY, int _start = 0)` - returns the shift of the max price value over number of periods for the given timeframe.
+- `long GetVolume(uint _shift = 0)` - returns tick volume value for the given shifted bar.
+- `long GetVolume(ENUM_TIMEFRAMES _tf, uint _shift = 0)` - returns tick volume value for the given timeframe and shifted bar.
 
-Strategy class methods:
+Available Indicator class methods:
+
+- `bool IsDecreasing(int _rows = 1, int _mode = 0, int _shift = 0)` - returns true when indicator value decreased.
+- `bool IsIncreasing(int _rows = 1, int _mode = 0, int _shift = 0)` - returns true when indicator value increased.
+- `bool IsIncByPct(float _pct, int _mode = 0, int _shift = 0, int _count = 1, bool _hundreds = true)` - returns true when value increased by given percentage value.
+- `bool IsDecByPct(float _pct, int _mode = 0, int _shift = 0, int _count = 1, bool _hundreds = true)` - returns true when value decreased by given percentage value.
+- `BarOHLC GetOHLC(unsigned int _shift = 0)` - returns BarOHLC struct with OHLC price values.
+
+Available Strategy class methods:
 
 - `SignalClose()` method is called on strategy's closing signal. Returns true on closing signal.
 - `SignalOpen()` method is called on strategy's opening signal. Returns true on opening signal
 
 Code examples:
 
+- Loading chart instance: `Chart *_chart = (Chart *)_indi;`
 - Loading indicator instance: `Indi_IName *_indi = GetIndicator();`
 - SignalOpen's signal conditions example: `switch (_cmd) { case ORDER_TYPE_BUY: _result &= BUY_CONDITION1; _result &= BUY_CONDITION2; break; case ORDER_TYPE_SELL: _result &= SELL_CONDITION1; _result &= SELL_CONDITION2; break; }` 
 - To load indicator value, use: `_indi[_shift][_mode]`.
 
 Your response should include:
 
+- Key points (especially logic on signal open and close)
 - MQL5 code implementing this strategy.
-- Summarize with key points.
+- Further suggestions on improvements.
+- Your honest opinion about the strategy idea.
+- Your internal thought-process on how good strategy may be.
 
 Please write the code in a professional, clean clang format, following best practices for MQL5 development.
 ```
